@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darul Arqam Academy - Professioneller Quran Unterricht</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a5c36;
+            --secondary: #D4AF37;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            font-size: 28px;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo-subtext {
+            font-size: 12px;
+            color: var(--gray);
+            margin-left: 5px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 25px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-menu a.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .nav-menu a.active:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .header-buttons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .language-selector {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-right: 15px;
+            background: white;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: #074028;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(10, 92, 54, 0.9), rgba(212, 175, 55, 0.8)), url('https://images.unsplash.com/photo-1565683827567-9836e87bc7c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Courses Section */
+        .courses {
+            padding: 80px 0;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .course-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .course-header h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .course-body {
+            padding: 30px;
+        }
+        
+        .course-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .course-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .course-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .course-price {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+        
+        .teacher-info {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .teacher-name {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .teacher-details {
+            list-style: none;
+        }
+        
+        .teacher-details li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+        }
+        
+        .teacher-details li strong {
+            width: 150px;
+            color: var(--dark);
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .contact-info {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+        
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            font-size: 20px;
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid #c3e6cb;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .nav-menu {
+                margin-bottom: 15px;
+            }
+            
+            .nav-menu li {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-mosque"></i>
+                <div>
+                    <span class="logo-text" id="siteTitle">Darul Arqam Academy</span>
+                    <span class="logo-subtext" id="tagline">Learn the Holy Quran online with professional teachers</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="header-buttons">
+                <select class="language-selector" id="languageSelector">
+                    <option value="auto">🌐 Auto-detect language</option>
+                    <option value="en">English</option>
+                    <option value="zh">中文 (Chinese)</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                    <option value="es">Español (Spanish)</option>
+                    <option value="fr">Français (French)</option>
+                    <option value="ar">العربية (Arabic)</option>
+                    <option value="bn">বাংলা (Bengali)</option>
+                    <option value="pt">Português (Portuguese)</option>
+                    <option value="ru">Русский (Russian)</option>
+                    <option value="ur">اردو (Urdu)</option>
+                    <option value="id">Bahasa Indonesia</option>
+                    <option value="de">Deutsch (German)</option>
+                    <option value="ja">日本語 (Japanese)</option>
+                    <option value="sw">Kiswahili (Swahili)</option>
+                    <option value="mr">मराठी (Marathi)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="tr">Türkçe (Turkish)</option>
+                    <option value="ta">தமிழ் (Tamil)</option>
+                    <option value="vi">Tiếng Việt (Vietnamese)</option>
+                </select>
+                <a href="#contact" class="btn btn-primary">Start Learning</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Professional Quran Teaching Online</h1>
+            <p>Learn the Holy Quran with experienced teachers from the comfort of your home. Flexible schedules, personal guidance, and customized learning plans.</p>
+            <div class="hero-buttons">
+                <a href="#courses" class="btn btn-primary">Discover Courses</a>
+                <a href="#contact" class="btn btn-outline">Book Trial Class</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Us?</h2>
+                <p>We provide top-quality Quran teaching with qualified teachers and modern teaching methods</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Certified Teachers</h3>
+                    <p>Our teachers have degrees from recognized Islamic institutions and years of teaching experience.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-house"></i>
+                    </div>
+                    <h3>Flexible Online Classes</h3>
+                    <p>Learn comfortably from home with flexible schedules that fit your lifestyle.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Comprehensive Curriculum</h3>
+                    <p>From Quran recitation to Islamic studies - we cover all aspects of Islamic knowledge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Courses</h2>
+                <p>Choose from our tailored Quran learning programs</p>
+            </div>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Quran Reading (Basics)</h3>
+                        <p>For Beginners</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li>Arabic Letters & Pronunciation</li>
+                            <li>Reading Simple Quran Verses</li>
+                            <li>Basic Tajweed Rules</li>
+                            <li>Personal Learning Progress</li>
+                            <li>Interactive Exercises</li>
+                        </ul>
+                        <div class="course-price">Professional Guidance</div>
+                        <a href="#contact" class="btn btn-primary" style="width: 100%; text-align: center;">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Tajweed Master Course</h3>
+                        <p>For Advanced Students</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li>All Tajweed Rules in Detail</li>
+                            <li>Pronunciation Correction</li>
+                            <li>Practical Application</li>
+                            <li>Preparation for Ijazah</li>
+                            <li>Advanced Recitation</li>
+                        </ul>
+                        <div class="course-price">Expert Instruction</div>
+                        <a href="#contact" class="btn btn-primary" style="width: 100%; text-align: center;">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Tafsir & Islamic Studies</h3>
+                        <p>For Knowledge Seekers</p>
+                    </div>
+                    <div class="course-body">
+                        <ul class="course-features">
+                            <li>Deep Understanding of the Quran</li>
+                            <li>Historical Context</li>
+                            <li>Islamic Jurisprudence</li>
+                            <li>Prophets Biographies</li>
+                            <li>Hadith Sciences</li>
+                        </ul>
+                        <div class="course-price">Comprehensive Learning</div>
+                        <a href="#contact" class="btn btn-primary" style="width: 100%; text-align: center;">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+                <p>Get to know our experienced teacher</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sheikh Sabir Hussain</h2>
+                    <p>Experienced Quran teacher with graduation from Islamic University of Medina and over 8 years of teaching experience. Specialist in Tajweed, Tafsir and Islamic sciences.</p>
+                    
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">Qualifications & Experience</h3>
+                        <ul class="teacher-details">
+                            <li><strong>Degrees:</strong> M.A Arabic (Gold Medalist), B.A Arabic</li>
+                            <li><strong>Languages:</strong> Arabic, English, Urdu, Hindi, Telugu, Sanskrit, Persian</li>
+                            <li><strong>Experience:</strong> 8+ years teaching experience</li>
+                            <li><strong>Specialization:</strong> Tajweed, Tafsir, Islamic Studies</li>
+                            <li><strong>Teaching Languages:</strong> Arabic, English, Urdu</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="teacher-info">
+                    <h3 class="teacher-name">Professional Career</h3>
+                    <ul class="teacher-details">
+                        <li><strong>Lecturer</strong> - Harmain Sharifain Arabic English Islamic Model Institution (2018 - present)</li>
+                        <li><strong>Arabic Faculty</strong> - Globaal Junior College, Tarnaka (2023 - present)</li>
+                        <li><strong>Further Education:</strong> Advanced Diploma in Arabic, Diploma in Translation, Diploma in Languages</li>
+                        <li><strong>Awards:</strong> Gold Medalist in M.A Arabic at Osmania University</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 20px;">Contact Information</h3>
+                    <ul class="teacher-details">
+                        <li><strong>Phone:</strong> +91 9177582434</li>
+                        <li><strong>Email:</strong> sabirhussain1014@gmail.com</li>
+                        <li><strong>Academy Email:</strong> darularqamacademy14@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Start your Quran learning journey today</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h3>Book Your Quran Classes</h3>
+                    <form action="https://formspree.io/f/xzzozdan" method="POST">
+                        <input type="hidden" name="_subject" value="New Application from Darul Arqam Website">
+                        
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" name="name" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" name="_replyto" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" name="phone" id="phone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="course">Course</label>
+                            <select name="course" id="course" class="form-control" required>
+                                <option value="">Select</option>
+                                <option value="Quran Basics">Quran Basics</option>
+                                <option value="Tajweed Masterclass">Tajweed Masterclass</option>
+                                <option value="Tafsir & Islamic Studies">Tafsir & Islamic Studies</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message (Optional)</label>
+                            <textarea name="message" id="message" class="form-control" rows="4"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+                    </form>
+                    <div class="success-message" id="successMessage">
+                        Thank you for your application! We will contact you within 24 hours.
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Direct Contact</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p>sabirhussain1014@gmail.com</p>
+                            <p>darularqamacademy14@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <p>+91 9177582434</p>
+                            <p>+91 8328150294</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div>
+                            <p>Online Classes Available</p>
+                            <p>Worldwide</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <p>Teaching Hours:</p>
+                            <p>08:00 - 22:00 (GMT+5:30), 7 days a week</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div>
+                            <p>Teaching Platforms:</p>
+                            <p>Microsoft Teams, Skype, Zoom</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Darul Arqam Academy</h3>
+                    <p>Professional online Quran teaching with experienced teachers. We help you read and understand the Holy Quran correctly.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Courses</h3>
+                    <ul class="footer-links">
+                        <li><a href="#courses">Quran Reading</a></li>
+                        <li><a href="#courses">Tajweed Master Course</a></li>
+                        <li><a href="#courses">Tafsir Studies</a></li>
+                        <li><a href="#courses">Islamic Studies</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> sabirhussain1014@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> +91 9177582434</li>
+                        <li><i class="fas fa-globe"></i> Online classes worldwide</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Darul Arqam Academy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Translation dictionary
+        const translations = {
+            en: { 
+                title: "Darul Arqam Academy", 
+                tagline: "Learn the Holy Quran online with professional teachers",
+                navHome: "Home",
+                navCourses: "Courses", 
+                navAbout: "About Us",
+                navContact: "Contact",
+                heroTitle: "Professional Quran Teaching Online",
+                heroText: "Learn the Holy Quran with experienced teachers from the comfort of your home. Flexible schedules, personal guidance, and customized learning plans.",
+                heroBtn1: "Discover Courses",
+                heroBtn2: "Book Trial Class"
+            },
+            de: { 
+                title: "Darul Arqam Akademie", 
+                tagline: "Lernen Sie den Heiligen Quran online mit professionellen Lehrern",
+                navHome: "Startseite",
+                navCourses: "Kurse",
+                navAbout: "Über Uns", 
+                navContact: "Kontakt",
+                heroTitle: "Professioneller Quran Unterricht Online",
+                heroText: "Lernen Sie den Heiligen Quran mit erfahrenen Lehrern von zu Hause aus. Flexible Zeiten, persönliche Betreuung und maßgeschneiderte Lernpläne.",
+                heroBtn1: "Kurse entdecken",
+                heroBtn2: "Probestunde buchen"
+            },
+            ar: { 
+                title: "أكاديمية دار الأرقم", 
+                tagline: "تعلم القرآن الكريم عبر الإنترنت مع معلمين محترفين",
+                navHome: "الرئيسية",
+                navCourses: "الدورات",
+                navAbout: "من نحن",
+                navContact: "اتصل بنا",
+                heroTitle: "تعليم القرآن الكريم عبر الإنترنت",
+                heroText: "تعلم القرآن الكريم مع معلمين ذوي خبرة من منزلك. جداول مرنة، توجيه شخصي وخطط تعلم مخصصة.",
+                heroBtn1: "اكتشاف الدورات", 
+                heroBtn2: "حجز درس تجريبي"
+            },
+            es: { 
+                title: "Academia Darul Arqam", 
+                tagline: "Aprende el Sagrado Corán en línea con profesores profesionales",
+                navHome: "Inicio",
+                navCourses: "Cursos",
+                navAbout: "Sobre Nosotros",
+                navContact: "Contacto",
+                heroTitle: "Enseñanza Profesional del Corán en Línea",
+                heroText: "Aprende el Sagrado Corán con profesores experimentados desde la comodidad de tu hogar. Horarios flexibles, orientación personalizada y planes de aprendizaje personalizados.",
+                heroBtn1: "Descubrir Cursos",
+                heroBtn2: "Reservar Clase de Prueba"
+            },
+            fr: { 
+                title: "Académie Darul Arqam", 
+                tagline: "Apprenez le Saint Coran en ligne avec des enseignants professionnels",
+                navHome: "Accueil",
+                navCourses: "Cours",
+                navAbout: "À Propos",
+                navContact: "Contact",
+                heroTitle: "Enseignement Professionnel du Coran en Ligne",
+                heroText: "Apprenez le Saint Coran avec des enseignants expérimentés depuis le confort de votre maison. Horaires flexibles, accompagnement personnalisé et plans d'apprentissage sur mesure.",
+                heroBtn1: "Découvrir les Cours",
+                heroBtn2: "Réserver un Cours d'Essai"
+            },
+            pt: { 
+                title: "Academia Darul Arqam", 
+                tagline: "Aprenda o Alcorão Sagrado online com professores profissionais",
+                navHome: "Início",
+                navCourses: "Cursos",
+                navAbout: "Sobre Nós", 
+                navContact: "Contato",
+                heroTitle: "Ensino Profissional do Alcorão Online",
+                heroText: "Aprenda o Alcorão Sagrado com professores experientes no conforto da sua casa. Horários flexíveis, orientação personalizada e planos de aprendizagem personalizados.",
+                heroBtn1: "Descobrir Cursos",
+                heroBtn2: "Reservar Aula Experimental"
+            },
+            ru: { 
+                title: "Академия Даруль Аркам", 
+                tagline: "Изучайте Священный Коран онлайн с профессиональными учителями",
+                navHome: "Главная",
+                navCourses: "Курсы",
+                navAbout: "О Нас",
+                navContact: "Контакты", 
+                heroTitle: "Профессиональное обучение Корану онлайн",
+                heroText: "Изучайте Священный Коран с опытными учителями из комфорта вашего дома. Гибкое расписание, персональное руководство и индивидуальные планы обучения.",
+                heroBtn1: "Открыть Курсы",
+                heroBtn2: "Забронировать Пробный Урок"
+            },
+            zh: { 
+                title: "达鲁尔·阿尔卡姆学院", 
+                tagline: "与专业教师在线学习古兰经",
+                navHome: "首页",
+                navCourses: "课程",
+                navAbout: "关于我们",
+                navContact: "联系我们",
+                heroTitle: "专业在线古兰经教学",
+                heroText: "在家舒适地与经验丰富的老师学习古兰经。灵活的时间安排、个性化指导和定制学习计划。",
+                heroBtn1: "探索课程",
+                heroBtn2: "预约试听课"
+            },
+            hi: { 
+                title: "दारुल अरक़म अकादमी", 
+                tagline: "पेशेवर शिक्षकों के साथ ऑनलाइन कुरान सीखें",
+                navHome: "होम",
+                navCourses: "कोर्स",
+                navAbout: "हमारे बारे में",
+                navContact: "संपर्क करें",
+                heroTitle: "पेशेवर कुरान शिक्षण ऑनलाइन",
+                heroText: "अनुभवी शिक्षकों के साथ अपने घर के आराम से पवित्र कुरान सीखें। लचीला शेड्यूल, व्यक्तिगत मार्गदर्शन और अनुकूलित शिक्षण योजनाएं।",
+                heroBtn1: "कोर्स खोजें",
+                heroBtn2: "ट्रायल क्लास बुक करें"
+            },
+            bn: { 
+                title: "দারুল আরকাম একাডেমি", 
+                tagline: "পেশাদার শিক্ষকদের সাথে অনলাইনে কুরআন শিখুন",
+                navHome: "হোম",
+                navCourses: "কোর্স",
+                navAbout: "আমাদের সম্পর্কে",
+                navContact: "যোগাযোগ",
+                heroTitle: "পেশাদার কুরআন শিক্ষা অনলাইন",
+                heroText: "বাড়ির আরাম থেকে অভিজ্ঞ শিক্ষকদের সাথে পবিত্র কুরআন শিখুন। নমনীয় সময়সূচী, ব্যক্তিগত নির্দেশনা এবং কাস্টমাইজড শেখার পরিকল্পনা।",
+                heroBtn1: "কোর্স আবিষ্কার করুন",
+                heroBtn2: "ট্রায়াল ক্লাস বুক করুন"
+            },
+            ur: { 
+                title: "دار الارقم اکیڈمی", 
+                tagline: "پروفیشنل اساتذہ کے ساتھ آن لائن قرآن سیکھیں",
+                navHome: "ہوم",
+                navCourses: "کورسز",
+                navAbout: "ہمارے بارے میں",
+                navContact: "رابطہ",
+                heroTitle: "پروفیشنل قرآن ٹیچنگ آن لائن",
+                heroText: "تجربہ کار اساتذہ کے ساتھ اپنے گھر کے آرام سے قرآن پاک سیکھیں۔ لچکدار شیڈول، ذاتی رہنمائی اور حسب منصوبہ سیکھنے کے منصوبے۔",
+                heroBtn1: "کورسز دریافت کریں",
+                heroBtn2: "ٹرائل کلاس بک کریں"
+            },
+            id: { 
+                title: "Akademi Darul Arqam", 
+                tagline: "Belajar Al-Qur'an online dengan guru profesional",
+                navHome: "Beranda",
+                navCourses: "Kursus",
+                navAbout: "Tentang Kami",
+                navContact: "Kontak",
+                heroTitle: "Pengajaran Al-Qur'an Profesional Online",
+                heroText: "Belajar Al-Qur'an dengan guru berpengalaman dari kenyamanan rumah Anda. Jadwal fleksibel, bimbingan pribadi, dan rencana pembelajaran yang disesuaikan.",
+                heroBtn1: "Temukan Kursus",
+                heroBtn2: "Pesan Kelas Percobaan"
+            },
+            ja: { 
+                title: "ダール・アルカム・アカデミー", 
+                tagline: "プロの教師とオンラインでコーランを学ぶ",
+                navHome: "ホーム",
+                navCourses: "コース",
+                navAbout: "私たちについて",
+                navContact: "お問い合わせ",
+                heroTitle: "プロフェッショナルなコーラン教育オンライン",
+                heroText: "経験豊富な教師と自宅でコーランを学びましょう。柔軟なスケジュール、個別指導、カスタマイズされた学習計画。",
+                heroBtn1: "コースを発見",
+                heroBtn2: "体験レッスンを予約"
+            },
+            sw: { 
+                title: "Chuo cha Darul Arqam", 
+                tagline: "Jifunze Qur'an Mtakatifu mtandaoni na walimu wa kitaalamu",
+                navHome: "Nyumbani",
+                navCourses: "Kozi",
+                navAbout: "Kuhusu Sisi",
+                navContact: "Wasiliana",
+                heroTitle: "Ufundishaji wa Qur'an Kitaalamu Mtandaoni",
+                heroText: "Jifunze Qur'an Mtakatifu na walimu wenye uzoefu kutoka nyumbani kwako. Ratiba zinazobadilika, mwongozo wa kibinafsi, na mipango ya kujifunza iliyobinafsishwa.",
+                heroBtn1: "Gundua Kozi",
+                heroBtn2: "Hifadhi Darasa la Majaribio"
+            },
+            mr: { 
+                title: "दारुल अरकम अकादमी", 
+                tagline: "व्यावसायिक शिक्षकांसह ऑनलाईन कुराण शिका",
+                navHome: "मुख्यपृष्ठ",
+                navCourses: "अभ्यासक्रम",
+                navAbout: "आमच्याबद्दल",
+                navContact: "संपर्क",
+                heroTitle: "व्यावसायिक कुराण शिक्षण ऑनलाईन",
+                heroText: "अनुभवी शिक्षकांसह आपल्या घरातून पवित्र कुराण शिका. लवचिक वेळापत्रक, वैयक्तिक मार्गदर्शन आणि सानुकूल शिकण्याचे आराखडे.",
+                heroBtn1: "अभ्यासक्रम शोधा",
+                heroBtn2: "चाचणी वर्ग आरक्षित करा"
+            },
+            te: { 
+                title: "దారుల్ అర్కామ్ అకాడమీ", 
+                tagline: "ప్రొఫెషనల్ ఉపాధ్యాయులతో ఆన్‌లైన్‌లో ఖురాన్ నేర్చుకోండి",
+                navHome: "హోమ్",
+                navCourses: "కోర్సులు",
+                navAbout: "మా గురించి",
+                navContact: "సంప్రదించండి",
+                heroTitle: "ప్రొఫెషనల్ ఖురాన్ టీచింగ్ ఆన్‌లైన్",
+                heroText: "మీ ఇంటి సౌకర్యం నుండి అనుభవజ్ఞులైన ఉపాధ్యాయులతో పవిత్ర ఖురాన్ నేర్చుకోండి. ఫ్లెక్సిబుల్ షెడ్యూల్స్, వ్యక్తిగత మార్గదర్శకత్వం మరియు కస్టమైజ్డ్ లెర్నింగ్ ప్లాన్లు.",
+                heroBtn1: "కోర్సులు డిస్కవర్ చేయండి",
+                heroBtn2: "ట్రయల్ క్లాస్ బుక్ చేయండి"
+            },
+            tr: { 
+                title: "Darul Arqam Akademisi", 
+                tagline: "Profesyonel öğretmenlerle çevrimiçi Kur'an öğrenin",
+                navHome: "Ana Sayfa",
+                navCourses: "Kurslar",
+                navAbout: "Hakkımızda",
+                navContact: "İletişim",
+                heroTitle: "Profesyonel Kur'an Öğretimi Çevrimiçi",
+                heroText: "Ev konforunda deneyimli öğretmenlerle Kutsal Kur'an'ı öğrenin. Esnek programlar, kişisel rehberlik ve özelleştirilmiş öğrenme planları.",
+                heroBtn1: "Kursları Keşfet",
+                heroBtn2: "Deneme Dersi Rezervasyonu"
+            },
+            ta: { 
+                title: "தாருல் அர்காம் அகாடமி", 
+                tagline: "தொழில்முறை ஆசிரியர்களுடன் ஆன்லைனில் குர்ஆன் கற்றுக்கொள்ளுங்கள்",
+                navHome: "முகப்பு",
+                navCourses: "பாடங்கள்",
+                navAbout: "எங்களைப் பற்றி",
+                navContact: "தொடர்பு கொள்ள",
+                heroTitle: "தொழில்முறை குர்ஆன் கற்பித்தல் ஆன்லைன்",
+                heroText: "அனுபவம் வாய்ந்த ஆசிரியர்களுடன் உங்கள் வீட்டின் வசதியில் புனித குர்ஆனைக் கற்றுக்கொள்ளுங்கள். நெகிழ்வான அட்டவணைகள், தனிப்பட்ட வழிகாட்டுதல் மற்றும் தனிப்பயனாக்கப்பட்ட கற்றல் திட்டங்கள்.",
+                heroBtn1: "பாடங்களைக் கண்டறியவும்",
+                heroBtn2: "சோதனை வகுப்பைப் பதிவு செய்யவும்"
+            },
+            vi: { 
+                title: "Học viện Darul Arqam", 
+                tagline: "Học Qur'an trực tuyến với các giáo viên chuyên nghiệp",
+                navHome: "Trang chủ",
+                navCourses: "Khóa học",
+                navAbout: "Về chúng tôi",
+                navContact: "Liên hệ",
+                heroTitle: "Dạy Qur'an Chuyên nghiệp Trực tuyến",
+                heroText: "Học Qur'an với giáo viên có kinh nghiệm từ sự thoải mái của ngôi nhà bạn. Lịch trình linh hoạt, hướng dẫn cá nhân và kế hoạch học tập được tùy chỉnh.",
+                heroBtn1: "Khám phá Khóa học",
+                heroBtn2: "Đặt Lớp Học Thử"
+            }
+        };
+
+        // Function to change language
+        function changeLanguage(lang) {
+            const siteTitle = document.getElementById("siteTitle");
+            const tagline = document.getElementById("tagline");
+            
+            if (translations[lang]) {
+                siteTitle.textContent = translations[lang].title;
+                tagline.textContent = translations[lang].tagline;
+                
+                // Update navigation
+                document.querySelectorAll('.nav-menu a')[0].textContent = translations[lang].navHome;
+                document.querySelectorAll('.nav-menu a')[1].textContent = translations[lang].navCourses;
+                document.querySelectorAll('.nav-menu a')[2].textContent = translations[lang].navAbout;
+                document.querySelectorAll('.nav-menu a')[3].textContent = translations[lang].navContact;
+                
+                // Update hero section
+                document.querySelector('.hero h1').textContent = translations[lang].heroTitle;
+                document.querySelector('.hero p').textContent = translations[lang].heroText;
+                document.querySelector('.hero-buttons a:first-child').textContent = translations[lang].heroBtn1;
+                document.querySelector('.hero-buttons a:last-child').textContent = translations[lang].heroBtn2;
+            } else {
+                // Default to English if translation not available
+                changeLanguage('en');
+            }
+        }
+
+        // Language selector event
+        document.getElementById("languageSelector").addEventListener("change", function() {
+            const selected = this.value === "auto" ? navigator.language.slice(0,2) : this.value;
+            changeLanguage(selected);
+        });
+
+        // Auto-detect on load
+        window.addEventListener("DOMContentLoaded", () => {
+            const userLang = navigator.language.slice(0,2);
+            document.getElementById('languageSelector').value = userLang;
+            changeLanguage(userLang);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
